@@ -67,7 +67,7 @@ jobs:
               parser.close()
               print(f"validated: {path}")
           PY
-      - name: Check for accidental escaped-newline source artifacts
+      - name: Validate live-preview project mapping\n        run: node scripts/check-demo-paths.js\n      - name: Check for accidental escaped-newline source artifacts
         shell: bash
         run: |
           set -euo pipefail
