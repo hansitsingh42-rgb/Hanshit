@@ -93,7 +93,7 @@ body.light{background:#f5f7fb;color:#172033}body.light .theme-btn{background:#ff
 const themeButton=document.getElementById("themeToggle");
 function applyViewerTheme(theme,persist=true){const light=theme==="light";document.body.classList.toggle("light",light);themeButton.textContent=light?"☾":"☀";themeButton.setAttribute("aria-label",light?"Switch to dark mode":"Switch to light mode");themeButton.setAttribute("aria-pressed",String(!light));if(persist){try{localStorage.setItem("hanshit-viewer-theme",light?"light":"dark")}catch{}}}
 let savedTheme="dark";try{savedTheme=localStorage.getItem("hanshit-viewer-theme")||"dark"}catch{}applyViewerTheme(savedTheme,false);themeButton.addEventListener("click",()=>applyViewerTheme(document.body.classList.contains("light")?"dark":"light"));
-const base=window.location.origin+window.location.pathname.replace(/\/demo\/?$/,"/");
+const base=window.location.origin+window.location.pathname.replace(/\/demo(?:\/index\.html)?\/?$/,"/");
 const projects={
   "skycast":{title:"SKH Cast+ — Advanced Weather Dashboard",path:"projects/advanced-weather-app/",meta:"Live GitHub Pages preview"},
   "study-resource-manager":{title:"Study Resource Manager",path:"projects/study-resource-manager/",meta:"Live GitHub Pages preview"},
