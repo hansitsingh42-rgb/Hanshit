@@ -13,8 +13,7 @@ for (const [,key,relative] of entries) {
   if (!fs.existsSync(target)) throw new Error(`Missing preview target: ${target}`);
   console.log(`validated mapping: ${key} -> ${target}`);
 }
-const normalize = p => p.replace(/\\/demo(?:\\/index\\.html)?\\/?$/, "/");
-for (const input of ["/demo/", "/demo/index.html"]) {
-  if (normalize(input) !== "/") throw new Error(`Base path normalization failed for ${input}`);
+if (!viewer.includes('replace(/\\\\/demo(?:\\\\/index\\\\.html)?\\\\/?$/, "/")')) {
+  throw new Error("Expected base-path normalization for /demo/index.html is missing");
 }
 console.log("validated direct demo URL base-path normalization");
