@@ -1,7 +1,13 @@
 const KEY='studentos-planner-v1';
 const defaults={subjects:[{name:'Computer',attendance:82},{name:'Mathematics',attendance:74},{name:'Physics',attendance:79}],assignments:[{title:'Computer Networks notes',date:'2026-09-18',done:false},{title:'Mechanics revision',date:'2026-09-20',done:false}],notes:'',studyMinutes:0};
 const $=id=>document.getElementById(id);const clone=o=>JSON.parse(JSON.stringify(o));
-let state=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||clone(defaults)}catch{return clone(defaults)}})();
+function sanitizeState(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return clone(defaults);
+  const subjects=Array.isArray(raw.subjects)?raw.subjects.filter(s=>s&&typeof s.name==='string'&&s.name.trim()&&Number.isFinite(Number(s.attendance))).map(s=>({name:s.name.trim().slice(0,40),attendance:Math.max(0,Math.min(100,Math.round(Number(s.attendance))))})).slice(0,100):clone(defaults.subjects);
+  const assignments=Array.isArray(raw.assignments)?raw.assignments.filter(a=>a&&typeof a.title==='string'&&a.title.trim()&&typeof a.date==='string').map(a=>({title:a.title.trim().slice(0,70),date:/^\\d{4}-\\d{2}-\\d{2}$/.test(a.date)?a.date:'',done:Boolean(a.done)})).slice(0,200):clone(defaults.assignments);
+  return {subjects,assignments,notes:typeof raw.notes==='string'?raw.notes.slice(0,20000):'',studyMinutes:Number.isFinite(Number(raw.studyMinutes))&&Number(raw.studyMinutes)>=0?Math.floor(Number(raw.studyMinutes)):0};
+}
+let state=(()=>{try{return sanitizeState(JSON.parse(localStorage.getItem(KEY)))}catch{return clone(defaults)}})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}};
 const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\\':'&#39;'}[c]));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
